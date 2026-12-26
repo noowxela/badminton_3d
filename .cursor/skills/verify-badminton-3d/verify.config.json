@@ -1,0 +1,15 @@
+{
+  "app": "badminton-3d",
+  "defaultPort": 4615,
+  "forbiddenPorts": [],
+  "cwd": ".",
+  "build": ["npm", "run", "build"],
+  "serve": ["npx", "vite", "preview", "--host", "127.0.0.1", "--port", "{port}", "--strictPort"],
+  "basePath": "/badminton_3d/",
+  "readyPath": "/badminton_3d/",
+  "readyIncludes": "game-canvas",
+  "readySelector": "#game-canvas",
+  "afterReadyMs": 4000,
+  "chromeFlags": ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+  "env": {}
+}
