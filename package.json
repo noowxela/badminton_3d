@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "export-court": "bash scripts/export-court.sh"
+    "export-court": "bash scripts/export-court.sh",
+    "check:repo": "node scripts/check-repo.mjs"
   },
   "dependencies": {
     "three": "^0.170.0"
