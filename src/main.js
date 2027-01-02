@@ -15,6 +15,7 @@ import { Hud } from './ui/hud.js';
 import { Match } from './game/match.js';
 import { createExteriorBuilding, applyExteriorAtmosphere } from './building/exterior.js';
 import { EnterFlow, ViewState } from './building/enterFlow.js';
+import { updateShadowScheduling } from './render/shadowScheduling.js';
 
 /**
  * Interior broadcast camera — inside the enlarged sealed hall (near wall ~−13),
@@ -104,7 +105,9 @@ scene.add(rim);
 /** Extra warm key + fill for wood-hall interiors. */
 const woodKey = new THREE.DirectionalLight(0xffe0b0, 0);
 woodKey.position.set(2, 12, -4);
-woodKey.castShadow = !isTouch;
+// woodKey casts no visible shadow: the interior is unlit and this light is off
+// outside. Skip its shadow-map pass entirely while keeping its diffuse light.
+woodKey.castShadow = false;
 scene.add(woodKey);
 const woodFill = new THREE.PointLight(0xffd090, 0, 28, 2);
 woodFill.position.set(0, 7.5, 0);
@@ -112,6 +115,8 @@ scene.add(woodFill);
 const woodAccent = new THREE.PointLight(0xffc878, 0, 22, 2);
 woodAccent.position.set(0, 5.5, 8);
 scene.add(woodAccent);
+
+const shadowLights = [sun];
 
 function applyInteriorLights(styleId) {
   const wood = styleId === 'wood-hall';
@@ -465,6 +470,7 @@ async function init() {
 
     if (controls.enabled) controls.update();
 
+    updateShadowScheduling(renderer, scene, camera, shadowLights);
     renderer.render(scene, camera);
   }
 

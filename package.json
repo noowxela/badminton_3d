@@ -8,12 +8,14 @@
     "build": "vite build",
     "preview": "vite preview",
     "export-court": "bash scripts/export-court.sh",
-    "check:repo": "node scripts/check-repo.mjs"
+    "check:repo": "node scripts/check-repo.mjs",
+    "bench": "node scripts/bench.mjs"
   },
   "dependencies": {
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "playwright": "^1.64.1",
     "vite": "^6.0.0"
   }
 }
